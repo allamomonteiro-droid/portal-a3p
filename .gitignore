@@ -9,3 +9,6 @@ __pycache__/
 amostras/
 supabase/.temp/
 supabase/functions/.env
+
+# Segredos locais entregues ao responsável (nunca versionar)
+.segredos/

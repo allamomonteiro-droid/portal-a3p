@@ -1,9 +1,9 @@
 # Publica o portal (SPA) no GitHub Pages a cada push na branch principal.
 # Configuração necessária (Settings do repositório):
 #   - Pages > Source: "GitHub Actions"
-#   - Secrets and variables > Actions > Variables:
-#       VITE_SUPABASE_URL              (ex.: https://<ref>.supabase.co)
-#       VITE_SUPABASE_PUBLISHABLE_KEY  (chave publicável sb_publishable_..., é pública por natureza)
+#   - Opcional: Variables VITE_SUPABASE_URL / VITE_SUPABASE_PUBLISHABLE_KEY para apontar
+#     para outro projeto. Os padrões abaixo são do projeto de produção; a chave
+#     publicável é pública por natureza (a segurança está no RLS e nas Edge Functions).
 name: Site (GitHub Pages)
 
 on:
@@ -39,8 +39,8 @@ jobs:
       - name: Build
         env:
           VITE_BASE: /${{ github.event.repository.name }}/
-          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
-          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
+          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL || 'https://xqxlsczovupdbqxakbzd.supabase.co' }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY || 'sb_publishable_hawrPvASXAX-yJhZB7tz-g_fYsF9EW3' }}
         run: |
           test -n "$VITE_SUPABASE_URL" && test -n "$VITE_SUPABASE_PUBLISHABLE_KEY" || { echo "::error::Defina as variáveis VITE_SUPABASE_URL e VITE_SUPABASE_PUBLISHABLE_KEY"; exit 1; }
           npm run build

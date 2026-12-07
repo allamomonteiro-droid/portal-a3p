@@ -91,7 +91,7 @@ Os workflows ficam em `.github/workflows/`:
 
 Configuração no GitHub (Settings do repositório):
 1. **Pages → Source: GitHub Actions.** O endereço fica `https://<usuário>.github.io/<repo>/`. Ponha esse endereço (só a origem, `https://<usuário>.github.io`) em `ALLOWED_ORIGINS` das Edge Functions.
-2. **Actions → Variables** (valores públicos): `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`.
+2. **Actions → Variables** (opcional): `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`. Sem elas, o `site.yml` usa o projeto de produção `xqxlsczovupdbqxakbzd` (São Paulo).
 3. **Actions → Secrets**: `WORKER_DATABASE_URL`, `SUPABASE_URL`, `SUPABASE_SECRET_KEY`, `CPF_PEPPER`, `CPF_ENC_KEY`.
    - Os runners do GitHub não têm IPv6: use a string do **pooler em modo sessão** (`...pooler.supabase.com:5432`, usuário `a3p_worker.<ref>`, `sslmode=require`). Como o login já é o papel restrito, não defina `WORKER_DB_ROLE`.
 
