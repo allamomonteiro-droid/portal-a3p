@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+@import "./fonte-rubik.css";
+
+/* Identidade visual Portal A3P — tokens centralizados (troque aqui para ajustar a marca).
+   Linguagem: canvas azul-claro, cartões brancos, painéis navy profundos, sinais em laranja.
+   Contrastes conferidos (WCAG AA): ver docs/05-telas.md. */
+@theme {
+  --color-marca-50: #eff8ff;   /* ice — fundos de ícones, áreas suaves */
+  --color-marca-100: #e1f2ff;  /* cloud — canvas, abas ativas */
+  --color-marca-200: #d3e2f1;  /* mist — divisórias, contornos discretos */
+  --color-marca-500: #2b62a3;  /* barras de gráfico, progresso */
+  --color-marca-600: #1f4f86;
+  --color-marca-700: #183d6d;  /* edge navy — texto principal, títulos, botão primário */
+  --color-marca-800: #051e38;  /* launch bay — cabeçalho, menu lateral, painéis escuros */
+  --color-noite: #051e38;
+  --color-noite-2: #022e57;    /* network deep — cartões escuros internos */
+  --color-sinal: #8bb3da;      /* texto de apoio sobre fundo escuro */
+  --color-destaque-400: #ffa84a;
+  --color-destaque-500: #fd8d32; /* signal orange — selos e destaques (não é cor de status) */
+  --color-destaque-600: #e5731a;
+  --color-fundo: #e1f2ff;
+  --color-texto: #183d6d;
+  --color-suave: #666666;      /* graphite — 5,0:1 sobre o canvas */
+  --color-borda-campo: #6f87a3;/* 3,7:1 — contorno de campos (WCAG 1.4.11) */
+  --font-sans: "Rubik Variable", Rubik, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --radius-cartao: 10px;
+  --radius-botao: 6px;
+  --radius-painel: 20px;
+  --shadow-cartao: 0 6px 40px 0 rgb(0 0 0 / 0.04);
+  --shadow-elevado: 0 4px 11px 0 rgb(212 211 221);
+}
+
+html {
+  font-size: 17px; /* leitura confortável em celulares de entrada */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+@media (min-width: 1024px) {
+  html { font-size: 16px; }
+}
+body {
+  @apply bg-fundo text-texto antialiased;
+  font-family: var(--font-sans);
+  font-feature-settings: "kern";
+}
+h1, h2, h3 { letter-spacing: 0; }
+/* Botão de ação principal: gradiente coral com texto navy (branco sobre coral não passa no contraste). */
+.gradiente-coral { background-image: linear-gradient(180deg, #ff7a53, #ffa84a); }
+:focus-visible {
+  outline: 3px solid var(--color-marca-700);
+  outline-offset: 2px;
+}
+/* Em superfícies escuras o foco fica laranja (7,2:1 sobre o navy). */
+.superficie-escura :focus-visible { outline-color: var(--color-destaque-500); }
+.superficie-escura .superficie-clara :focus-visible { outline-color: var(--color-marca-700); }
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+.pb-seguro { padding-bottom: calc(env(safe-area-inset-bottom) + 5rem); }
+
+@media print {
+  .nao-imprimir { display: none !important; }
+  body { background: white; }
+}
+
+/* Folha de códigos de ativação: só aparece na impressão quando solicitada. */
+.so-imprimir { display: none; }
+@media print {
+  body.imprimindo-codigos > #root > * { display: none !important; }
+  body.imprimindo-codigos .so-imprimir { display: block !important; }
+  .cartao-codigo { break-inside: avoid; }
+}
+
+/* Tailwind 4 usa currentColor como cor padrão de borda; padronizamos um cinza discreto. */
+@layer base {
+  *, ::after, ::before, ::backdrop { border-color: var(--color-marca-200); }
+}

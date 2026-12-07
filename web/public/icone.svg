@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Portal A3P">
+  <rect width="512" height="512" rx="112" fill="#051e38"/>
+  <path d="M96 392 L176 120 h48 l80 272 h-56 l-16 -60 h-64 l-16 60z M188 284 h40 l-20 -82z" fill="#ffffff"/>
+  <path d="M332 156 c0-26 24-44 58-44 c38 0 62 20 62 50 c0 20-12 34-30 40 c22 6 36 22 36 46 c0 34-28 56-70 56 c-36 0-62-18-64-48 h46 c2 10 8 16 20 16 c14 0 22-8 22-20 c0-12-8-20-24-20 h-16 v-36 h14 c14 0 22-6 22-18 c0-10-6-16-18-16 c-10 0-16 6-18 14z" fill="#fd8d32"/>
+  <rect x="96" y="408" width="320" height="16" rx="8" fill="#fd8d32"/>
+</svg>

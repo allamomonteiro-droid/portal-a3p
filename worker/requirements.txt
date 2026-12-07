@@ -1,0 +1,7 @@
+# Versões validadas pela suíte de testes (worker/tests).
+pdfplumber==0.11.10
+pypdf==6.17.0
+openpyxl==3.1.5
+psycopg[binary]==3.3.9
+cryptography==50.0.1
+httpx==0.29.0

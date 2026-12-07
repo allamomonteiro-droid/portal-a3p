@@ -1,0 +1,19 @@
+{
+  "padroes_matricula": [
+    "Matr[íi]cula\\s*[:.\\-]?\\s*(?P<matricula>[0-9][0-9.\\-/]{0,19})",
+    "\\bRegistro\\s*[:.\\-]\\s*(?P<matricula>[0-9][0-9.\\-/]{0,19})"
+  ],
+  "padroes_nome": [
+    "Nome(?:\\s+do\\s+(?:Funcion[áa]rio|Colaborador|Empregado))?\\s*[:\\-]\\s*(?P<nome>[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ'´`.\\- ]+?)(?=\\s{2,}|\\s+(?:Matr[íi]cula|CPF|Cargo|Fun[çc][ãa]o|CBO|Admiss[ãa]o|Setor|Depto|Departamento|Compet[êe]ncia|Refer[êe]ncia|Unidade|Filial|C[óo]digo)|\\s*$)"
+  ],
+  "padroes_competencia": [
+    "(?:Compet[êe]ncia|Refer[êe]ncia|M[êe]s\\s*/\\s*Ano|Per[íi]odo)\\s*[:\\-]?\\s*(?P<mes>\\d{1,2})\\s*/\\s*(?P<ano>\\d{4})",
+    "(?:Compet[êe]ncia|Refer[êe]ncia|M[êe]s\\s*/\\s*Ano|Per[íi]odo)\\s*[:\\-]?\\s*(?P<mesnome>[A-Za-zçÇ]{3,9})\\s*(?:/|de)\\s*(?P<ano>\\d{4})"
+  ],
+  "marcadores_fim": [
+    "L[íi]quido\\s+a\\s+Receber",
+    "Valor\\s+L[íi]quido",
+    "Total\\s+L[íi]quido"
+  ],
+  "min_caracteres_pagina": 30
+}

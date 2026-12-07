@@ -1,0 +1,56 @@
+# Configuração do Supabase CLI (ambiente local e referência para o projeto hospedado).
+# No projeto hospedado, confira os mesmos itens no painel (docs/08-implantacao.md).
+project_id = "portal-a3p"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+port = 54322
+major_version = 17
+
+[storage]
+enabled = true
+file_size_limit = "100MiB"
+
+[auth]
+enabled = true
+site_url = "http://localhost:5173"
+additional_redirect_urls = []
+# Sessão curta: o token de acesso vale 30 min e é renovado enquanto o portal está em uso.
+jwt_expiry = 1800
+enable_refresh_token_rotation = true
+refresh_token_reuse_interval = 10
+# Contas são criadas SOMENTE pela Edge Function de primeiro acesso.
+enable_signup = false
+enable_anonymous_sign_ins = false
+
+[auth.rate_limit]
+# Todos os logins passam pela Edge Function (mesmo IP de origem para o Auth).
+# O bloqueio por CPF/IP fica na tabela tentativas_login; aqui só um teto de segurança.
+sign_in_sign_ups = 300
+
+[auth.email]
+enable_signup = false
+enable_confirmations = false
+
+[auth.sms]
+enable_signup = false
+
+# As funções validam o usuário internamente (clienteUsuario/exigirPermissao);
+# as públicas (login e primeiro acesso) têm limite de tentativas próprio.
+[functions.auth-login]
+verify_jwt = false
+
+[functions.acesso]
+verify_jwt = false
+
+[functions.admin-acesso]
+verify_jwt = false
+
+[functions.documento-url]
+verify_jwt = false

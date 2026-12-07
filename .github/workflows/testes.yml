@@ -1,0 +1,23 @@
+# Testes automatizados em cada pull request e push.
+name: Testes
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  banco-e-worker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: worker/requirements-dev.txt
+      - run: pip install -r worker/requirements-dev.txt
+      - run: bash supabase/tests/run_db_tests.sh
