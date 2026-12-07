@@ -80,6 +80,27 @@ Permissions-Policy: camera=(), microphone=(), geolocation=()
 ```
 Inclua o domínio final em `ALLOWED_ORIGINS` das Edge Functions.
 
+### 7.1 Opção adotada: GitHub Pages + worker no GitHub Actions
+Os workflows ficam em `.github/workflows/`:
+
+| Workflow | Quando roda | O que faz |
+|---|---|---|
+| `site.yml` | push na `main` ou manual | typecheck, testes e build do `web/` com `VITE_BASE=/<repo>/`; copia `index.html` para `404.html` (rotas da SPA) e publica no Pages |
+| `worker.yml` | a cada 5 min, manual ou `repository_dispatch` (`importacao`) | `python -m a3p_worker.main --uma-vez`: esvazia a fila, faz a limpeza de retenção e termina |
+| `testes.yml` | PR e push na `main` | Postgres descartável com migrações, testes de RLS/regras e do worker |
+
+Configuração no GitHub (Settings do repositório):
+1. **Pages → Source: GitHub Actions.** O endereço fica `https://<usuário>.github.io/<repo>/`. Ponha esse endereço (só a origem, `https://<usuário>.github.io`) em `ALLOWED_ORIGINS` das Edge Functions.
+2. **Actions → Variables** (valores públicos): `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`.
+3. **Actions → Secrets**: `WORKER_DATABASE_URL`, `SUPABASE_URL`, `SUPABASE_SECRET_KEY`, `CPF_PEPPER`, `CPF_ENC_KEY`.
+   - Os runners do GitHub não têm IPv6: use a string do **pooler em modo sessão** (`...pooler.supabase.com:5432`, usuário `a3p_worker.<ref>`, `sslmode=require`). Como o login já é o papel restrito, não defina `WORKER_DB_ROLE`.
+
+Limitações conhecidas desta opção (decisão consciente para começar sem custo):
+- **Atraso das importações:** execuções agendadas do GitHub podem atrasar vários minutos em horários de pico. Para processar na hora, use "Run workflow" ou dispare `repository_dispatch` (exige um token do GitHub guardado como segredo, ainda não integrado ao portal).
+- **Agendamento pausado por inatividade:** em repositório público, o GitHub desativa workflows agendados após 60 dias sem atividade no repositório; reative em Actions se isso ocorrer.
+- **Cabeçalhos de segurança:** o GitHub Pages não permite cabeçalhos HTTP próprios (CSP, `frame-ancestors`, HSTS próprio). Para tê-los, publique o mesmo `web/dist` atrás de um serviço que permita cabeçalhos (Cloudflare Pages, Netlify ou CDN própria) e use o domínio do RH.
+- **Repositório público:** o código é visível; nenhum segredo, CPF ou dado pessoal fica no repositório (eles vivem só nos Secrets do GitHub, nos segredos do Supabase e no banco).
+
 ## 8. Homologação (roteiro)
 ```bash
 python scripts/gerar_ficticios.py amostras 2026-11
