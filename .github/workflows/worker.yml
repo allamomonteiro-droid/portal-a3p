@@ -31,14 +31,30 @@ jobs:
       run:
         working-directory: worker
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
+      - name: Conferir segredos
+        id: segredos
+        env:
+          WORKER_DATABASE_URL: ${{ secrets.WORKER_DATABASE_URL }}
+        working-directory: .
+        run: |
+          if [ -z "$WORKER_DATABASE_URL" ]; then
+            echo "::warning::Segredos do worker ainda não configurados (Settings > Secrets and variables > Actions). Nada foi processado."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.segredos.outputs.ok == 'true'
+        uses: actions/checkout@v7
+      - if: steps.segredos.outputs.ok == 'true'
+        uses: actions/setup-python@v7
         with:
           python-version: "3.12"
           cache: pip
           cache-dependency-path: worker/requirements.txt
-      - run: pip install -r requirements.txt
+      - if: steps.segredos.outputs.ok == 'true'
+        run: pip install -r requirements.txt
       - name: Esvaziar a fila
+        if: steps.segredos.outputs.ok == 'true'
         env:
           WORKER_DATABASE_URL: ${{ secrets.WORKER_DATABASE_URL }}
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
