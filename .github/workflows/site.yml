@@ -1,6 +1,6 @@
 # Publica o portal (SPA) no GitHub Pages a cada push na branch principal.
-# Configuração necessária (Settings do repositório):
-#   - Pages > Source: "GitHub Actions"
+# O build é enviado para a branch gh-pages (Settings > Pages > Source:
+# "Deploy from a branch", branch gh-pages, pasta / ).
 #   - Opcional: Variables VITE_SUPABASE_URL / VITE_SUPABASE_PUBLISHABLE_KEY para apontar
 #     para outro projeto. Os padrões abaixo são do projeto de produção; a chave
 #     publicável é pública por natureza (a segurança está no RLS e nas Edge Functions).
@@ -12,9 +12,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
-  pages: write
-  id-token: write
+  contents: write
 
 concurrency:
   group: pages
@@ -45,17 +43,12 @@ jobs:
           test -n "$VITE_SUPABASE_URL" && test -n "$VITE_SUPABASE_PUBLISHABLE_KEY" || { echo "::error::Defina as variáveis VITE_SUPABASE_URL e VITE_SUPABASE_PUBLISHABLE_KEY"; exit 1; }
           npm run build
           cp dist/index.html dist/404.html   # rotas da SPA ao recarregar a página
-      - uses: actions/configure-pages@v6
-      - uses: actions/upload-pages-artifact@v5
-        with:
-          path: web/dist
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
-    steps:
-      - id: deploy
-        uses: actions/deploy-pages@v5
+      - name: Publicar na branch gh-pages
+        working-directory: web/dist
+        run: |
+          touch .nojekyll
+          git init -q -b gh-pages
+          git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "Publica o site (build de ${GITHUB_SHA::7})"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" gh-pages
